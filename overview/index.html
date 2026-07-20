@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>완벽주의자의 종말 — 전체 과정 지도</title>
+<style>
+  :root {
+    --paper: #e9e2d2;
+    --card: #f7f3e9;
+    --ink: #2a241a;
+    --muted: #7a6f5c;
+    --stamp: #c24a31;
+    --stamp-ink: #fff6ee;
+    --go: #3e7a4e;
+    --line: #d6ccb6;
+    --line-soft: #e3dbc8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #17130d;
+      --card: #211c13;
+      --ink: #ede6d6;
+      --muted: #9a8f7a;
+      --stamp: #e06a4e;
+      --stamp-ink: #2a140d;
+      --go: #74b485;
+      --line: #3a3324;
+      --line-soft: #2e2819;
+    }
+  }
+  :root[data-theme="light"] {
+    --paper: #e9e2d2;
+    --card: #f7f3e9;
+    --ink: #2a241a;
+    --muted: #7a6f5c;
+    --stamp: #c24a31;
+    --stamp-ink: #fff6ee;
+    --go: #3e7a4e;
+    --line: #d6ccb6;
+    --line-soft: #e3dbc8;
+  }
+  :root[data-theme="dark"] {
+    --paper: #17130d;
+    --card: #211c13;
+    --ink: #ede6d6;
+    --muted: #9a8f7a;
+    --stamp: #e06a4e;
+    --stamp-ink: #2a140d;
+    --go: #74b485;
+    --line: #3a3324;
+    --line-soft: #2e2819;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 680px; margin: 0 auto; padding: 44px 20px 80px; }
+  section { margin-top: 60px; }
+  img { max-width: 100%; display: block; }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--stamp);
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    margin: 8px 0 14px;
+    font-size: clamp(30px, 6.5vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .hero .lede { margin: 0 0 22px; font-size: 15.5px; color: var(--muted); max-width: 36em; }
+  .hero .lede b { color: var(--ink); }
+  .figure {
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--card);
+  }
+  .figure figcaption {
+    padding: 9px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line-soft);
+  }
+  figure { margin: 0; }
+
+  .journey {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-top: 22px;
+  }
+  .journey .stop {
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .journey .stop.hot { background: var(--stamp); border-color: var(--stamp); color: var(--stamp-ink); }
+  .journey .arr { color: var(--muted); font-weight: 700; }
+
+  .step-tag {
+    display: inline-block;
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--stamp);
+    border: 1.5px solid var(--stamp);
+    border-radius: 6px;
+    padding: 2px 9px;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+  .sec-sub { margin: 0 0 18px; font-size: 14px; color: var(--muted); max-width: 38em; }
+
+  .memo {
+    background: var(--card);
+    border: 1.5px dashed var(--stamp);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .interpret { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .interpret { grid-template-columns: 1fr; } }
+  .interpret .it {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+  .interpret .it b { font-size: 14px; display: block; margin-bottom: 2px; }
+  .interpret .it span { font-size: 12.5px; color: var(--muted); }
+
+  .loop {
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 18px 16px;
+  }
+  .loop .bar {
+    display: flex;
+    height: 46px;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1.5px solid var(--ink);
+  }
+  .loop .seg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--stamp-ink);
+    line-height: 1.25;
+  }
+  .loop .seg b { font-size: 13px; }
+  .loop .seg small { font-size: 11px; opacity: 0.9; }
+  .seg.pick { width: 16.7%; background: var(--muted); }
+  .seg.make { width: 66.6%; background: var(--stamp); }
+  .seg.ship { width: 16.7%; background: var(--go); }
+  .loop .loopback {
+    margin: 10px 2px 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .rules-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .rules-row .chip {
+    font-size: 12.5px;
+    font-weight: 700;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+  .rules-row .chip b { color: var(--stamp); }
+
+  .phase-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+  }
+  @media (max-width: 520px) { .phase-card { grid-template-columns: 1fr; } }
+  .phase-card.now { border: 2px solid var(--stamp); }
+  .phase-card img { width: 100%; height: 100%; object-fit: cover; }
+  .phase-card .body { padding: 15px 16px; }
+  .phase-card .range {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--stamp);
+  }
+  .phase-card h3 { margin: 3px 0 5px; font-size: 17px; font-weight: 800; }
+  .phase-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .phase-card .grad {
+    margin-top: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--go);
+  }
+
+  .weeks { border-left: 2.5px solid var(--go); padding-left: 18px; display: grid; gap: 18px; }
+  .weeks .wk .when {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--go);
+    display: block;
+  }
+  .weeks .wk b { font-size: 15px; }
+  .weeks .wk p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); }
+
+  .ladder { overflow-x: auto; margin-top: 16px; }
+  .ladder table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .ladder th, .ladder td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--line-soft); }
+  .ladder th { font-size: 11.5px; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+  .ladder tr:last-child td { border-bottom: 0; }
+  .ladder .price { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .tools { grid-template-columns: 1fr; } }
+  .tool {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+  .tool .kind {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--stamp);
+    text-transform: uppercase;
+  }
+  .tool b { display: block; font-size: 14px; margin: 2px 0 3px; }
+  .tool span { font-size: 12.5px; color: var(--muted); }
+
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 560px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .kpi .when { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
+  .kpi .val {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--stamp);
+    margin: 3px 0 1px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi .what { font-size: 12px; color: var(--muted); }
+
+  .foot {
+    margin-top: 64px;
+    text-align: center;
+  }
+  .foot .stamp {
+    display: inline-block;
+    padding: 6px 18px;
+    border: 3px double var(--stamp);
+    border-radius: 8px;
+    color: var(--stamp);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    transform: rotate(-4deg);
+  }
+  .foot p { font-size: 12.5px; color: var(--muted); margin-top: 14px; }
+</style>
+
+<div class="page">
+  <header class="hero">
+    <div class="eyebrow">완벽주의자의 종말 · Process Map</div>
+    <h1>메모 한 줄이<br>상품이 되기까지 — 전체 과정</h1>
+    <p class="lede">
+      완벽주의 탈피는 결심이 아니라 <b>매일 하나씩 대충 발행하는 훈련</b>으로 이뤄집니다.
+      그 훈련이 쿠팡 파트너스 수익을 만들고, 30일 기록이 그대로 강의·서비스 상품이 됩니다.
+      아래는 그 전체 흐름 한 장 요약입니다.
+    </p>
+    <figure class="figure">
+      <img src="assets/hero.webp" alt="초안 더미에 파묻힌 완벽주의자와, 도장이 찍혀 컨베이어로 출고되는 소포 일러스트" width="1024" height="683">
+      <figcaption>미완성 초안의 산 → 도장 찍고 출고. 이 그림이 과정 전부다.</figcaption>
+    </figure>
+    <div class="journey" aria-label="전체 여정 요약">
+      <span class="stop">메모</span><span class="arr">→</span>
+      <span class="stop">로드맵</span><span class="arr">→</span>
+      <span class="stop hot">매일 30분 출고</span><span class="arr">→</span>
+      <span class="stop">30일 기록</span><span class="arr">→</span>
+      <span class="stop">강의·서비스 판매</span>
+    </div>
+  </header>
+
+  <section>
+    <span class="step-tag">STEP 0</span>
+    <h2>출발점 — 메모의 의도 해석</h2>
+    <p class="sec-sub">흘려 쓴 메모 한 줄을 4개의 실행 가능한 요구로 분해했습니다.</p>
+    <div class="memo">
+      "완벽주의자의 종말 — 완벽주의 탈피 법 — 로드맵 — 따라하며 탈피하는법 — 앱으로구현 — 매일 쇼핑 쇼츠 대충 만들어 발행하기 — 1 2 3 단계로 — 쿠팡 파트너스 — 강의+서비스로 판매하기 액션 플랜"
+    </div>
+    <div class="interpret">
+      <div class="it"><b>① 따라하는 로드맵</b><span>읽는 글이 아니라 매일 실행하는 1·2·3단계 프로그램</span></div>
+      <div class="it"><b>② 앱으로 구현</b><span>매일 열어 체크하고 도장 찍는 훈련 도구</span></div>
+      <div class="it"><b>③ 훈련 종목 = 쇼핑 쇼츠</b><span>완벽주의 치료 + 쿠팡 파트너스 수익의 이중 목적</span></div>
+      <div class="it"><b>④ 과정 자체를 판매</b><span>30일 탈피 기록이 강의·서비스의 원재료</span></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="step-tag">STEP 1</span>
+    <h2>엔진 — 매일 30분 루프</h2>
+    <p class="sec-sub">모든 것이 이 루프 위에서 돌아갑니다. 판단은 내가 아니라 타이머가 합니다.</p>
+    <div class="loop">
+      <div class="bar" role="img" aria-label="30분을 5분 상품 고르기, 20분 대충 만들기, 5분 발행으로 나눈 막대">
+        <div class="seg pick"><b>고르기</b><small>5분</small></div>
+        <div class="seg make"><b>대충 만들기</b><small>20분</small></div>
+        <div class="seg ship"><b>발행</b><small>5분</small></div>
+      </div>
+      <p class="loopback">↺ 출고 도장 찍고, 내일 같은 시간에 반복</p>
+      <div class="rules-row">
+        <span class="chip"><b>70% 룰</b> — 70%에서 발행</span>
+        <span class="chip"><b>타임박스</b> — 끝나면 그대로 업로드</span>
+        <span class="chip"><b>발행 후 수정</b> — 고치려면 올리고 나서</span>
+        <span class="chip"><b>개수 평가</b> — 잘 만들었나 대신 몇 개 냈나</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="step-tag">STEP 2</span>
+    <h2>로드맵 — 출고 일수로 진급하는 3단계</h2>
+    <p class="sec-sub">연속일 필요 없습니다. 누적 출고 일수가 유일한 진급 기준입니다.</p>
+
+    <div class="phase-card now">
+      <img src="assets/phase1.webp" alt="소포에 힘차게 도장을 찍는 손 일러스트">
+      <div class="body">
+        <span class="range">DAY 01–07</span>
+        <h3>1단계 · 시동</h3>
+        <p>발행 버튼에 무뎌지기. 조회수·재편집 금지, 하루 1개 무조건 발행.</p>
+        <div class="grad">졸업: 7일 중 5일 출고</div>
+      </div>
+    </div>
+
+    <div class="phase-card">
+      <img src="assets/phase2.webp" alt="벽시계 아래 컨베이어를 지나는 소포 행렬 일러스트">
+      <div class="body">
+        <span class="range">DAY 08–30</span>
+        <h3>2단계 · 습관</h3>
+        <p>30분 루틴 고정, 쿠팡 파트너스 링크 부착. 주 1회 10분만 데이터 확인.</p>
+        <div class="grad">졸업: 누적 30일 출고</div>
+      </div>
+    </div>
+
+    <div class="phase-card">
+      <img src="assets/phase3.webp" alt="소포가 동전과 강의 장면으로 변하는 일러스트">
+      <div class="body">
+        <span class="range">DAY 31+</span>
+        <h3>3단계 · 수익화</h3>
+        <p>터진 포맷 반복 + 30일 기록을 전자책·강의·챌린지로 전환.</p>
+        <div class="grad">지표: 출고 일수 + 커미션 + 상품 매출</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="step-tag">STEP 3</span>
+    <h2>수익화 트랙 — 로드맵과 병행하는 주차별 플랜</h2>
+    <p class="sec-sub">실행 기록을 쌓으면서 그 부산물을 패키징합니다. 상품을 먼저 만들지 않습니다.</p>
+    <div class="weeks">
+      <div class="wk"><span class="when">WEEK 1–4</span><b>원재료 축적</b>
+        <p>매일 출고 + 주 1회 "탈피 N일차" 과정 공개. 발행 수·조회수·커미션 기록이 증거가 된다.</p></div>
+      <div class="wk"><span class="when">WEEK 5</span><b>전자책 + 템플릿 팩</b>
+        <p>로드맵·레시피·회고를 묶으면 초안 완성. 크몽·스마트스토어 등록, 표지는 1시간 타임박스.</p></div>
+      <div class="wk"><span class="when">WEEK 6–8</span><b>VOD 강의</b>
+        <p>회당 15분 이하, 1테이크, 재촬영 금지. 인프런·클래스101 심사 중에 자체 판매 먼저.</p></div>
+      <div class="wk"><span class="when">WEEK 9+</span><b>30일 챌린지 서비스</b>
+        <p>앱으로 출고 인증 + 주간 그룹 피드백. 월 1기수, 베타 1기는 10명 한정 반값.</p></div>
+    </div>
+    <div class="ladder">
+      <table>
+        <thead><tr><th>층</th><th>상품</th><th class="price">가격</th></tr></thead>
+        <tbody>
+          <tr><td>무료</td><td>로드맵 요약 PDF + 앱</td><td class="price">0원</td></tr>
+          <tr><td>저가</td><td>전자책 + 복붙 템플릿 팩</td><td class="price">19,000원</td></tr>
+          <tr><td>중가</td><td>VOD 강의 (30일 전 과정)</td><td class="price">99,000원</td></tr>
+          <tr><td>고가</td><td>챌린지 코칭·커뮤니티</td><td class="price">49,000원/월</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <span class="step-tag">STEP 4</span>
+    <h2>도구 지도 — 이미 준비된 것들</h2>
+    <p class="sec-sub">전부 리포 <code>projects/perfectionism-exit/</code>에 있습니다.</p>
+    <div class="tools">
+      <div class="tool"><span class="kind">App</span><b>매일 출고 트레이너</b><span>30분 타이머 · 3단계 체크 · 출고 도장 · 30일 스트릭 · 자동 진급</span></div>
+      <div class="tool"><span class="kind">Doc</span><b>ROADMAP.md</b><span>1·2·3단계 목표 / 금지사항 / 졸업 조건</span></div>
+      <div class="tool"><span class="kind">Doc</span><b>DAILY_SHORTS_RECIPE.md</b><span>매일 30분 기계적 절차 + 파트너스 준수 사항</span></div>
+      <div class="tool"><span class="kind">Kit</span><b>WEEK1_KIT.md</b><span>요일별 카테고리 로테이션 + 훅·자막·제목 복붙 뱅크</span></div>
+      <div class="tool"><span class="kind">Doc</span><b>ACTION_PLAN_COURSE_SERVICE.md</b><span>상품 사다리 · 주차별 플랜 · KPI · 리스크 대응</span></div>
+      <div class="tool"><span class="kind">Web</span><b>챌린지 랜딩 페이지</b><span>사전 알림 수집용 판매 페이지 초안</span></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="step-tag">STEP 5</span>
+    <h2>측정 — 90일 안의 목표</h2>
+    <p class="sec-sub">전부 "크기"가 아니라 "발생 여부"를 재는 지표입니다.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="when">30일</div><div class="val">25+</div><div class="what">쇼츠 발행 수</div></div>
+      <div class="kpi"><div class="when">30일</div><div class="val">1건</div><div class="what">첫 커미션 발생</div></div>
+      <div class="kpi"><div class="when">60일</div><div class="val">10부</div><div class="what">전자책 판매</div></div>
+      <div class="kpi"><div class="when">90일</div><div class="val">10명</div><div class="what">챌린지 1기 완판</div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span class="stamp">70% 발행</span>
+    <p>이 지도도 70% 완성도로 발행되었습니다. 그게 요점입니다.<br>완벽주의자의 종말 · 전체 과정 지도</p>
+  </footer>
+</div>
+</body>
+</html>
