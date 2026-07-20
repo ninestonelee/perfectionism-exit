@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>완벽주의자의 종말 — 매일 출고 트레이너</title>
+<style>
+  :root {
+    --paper: #e9e2d2;
+    --card: #f7f3e9;
+    --ink: #2a241a;
+    --muted: #7a6f5c;
+    --stamp: #c24a31;
+    --stamp-ink: #fff6ee;
+    --go: #3e7a4e;
+    --line: #d6ccb6;
+    --line-soft: #e3dbc8;
+    --shadow: 0 1px 2px rgba(42, 36, 26, 0.08), 0 8px 24px rgba(42, 36, 26, 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #17130d;
+      --card: #211c13;
+      --ink: #ede6d6;
+      --muted: #9a8f7a;
+      --stamp: #e06a4e;
+      --stamp-ink: #2a140d;
+      --go: #74b485;
+      --line: #3a3324;
+      --line-soft: #2e2819;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="light"] {
+    --paper: #e9e2d2;
+    --card: #f7f3e9;
+    --ink: #2a241a;
+    --muted: #7a6f5c;
+    --stamp: #c24a31;
+    --stamp-ink: #fff6ee;
+    --go: #3e7a4e;
+    --line: #d6ccb6;
+    --line-soft: #e3dbc8;
+    --shadow: 0 1px 2px rgba(42, 36, 26, 0.08), 0 8px 24px rgba(42, 36, 26, 0.07);
+  }
+  :root[data-theme="dark"] {
+    --paper: #17130d;
+    --card: #211c13;
+    --ink: #ede6d6;
+    --muted: #9a8f7a;
+    --stamp: #e06a4e;
+    --stamp-ink: #2a140d;
+    --go: #74b485;
+    --line: #3a3324;
+    --line-soft: #2e2819;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 28px 18px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--stamp);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 6px 0 12px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--stamp);
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+  .statusline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .daycount { font-size: 13px; color: var(--muted); }
+  .daycount b {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .quote {
+    border-block: 1.5px dashed var(--line);
+    padding: 14px 4px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--muted);
+    cursor: pointer;
+    text-wrap: balance;
+  }
+  .quote:hover { color: var(--ink); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .card-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card-head .date, .card-head .meta {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .mission-sub {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .steps li { border-top: 1px solid var(--line-soft); }
+  .steps li:first-child { border-top: 0; }
+  .steps label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 2px;
+    cursor: pointer;
+  }
+  .steps input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--go);
+    flex: none;
+    cursor: pointer;
+  }
+  .steps .txt { flex: 1; }
+  .steps .txt b { font-size: 14.5px; font-weight: 700; }
+  .steps .txt small {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .steps .min {
+    flex: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    padding-top: 3px;
+  }
+  .steps input:checked ~ .txt b {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .timer {
+    margin-top: 12px;
+    border-top: 1.5px dashed var(--line);
+    padding-top: 14px;
+    text-align: center;
+  }
+  .clock {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .clock.done { color: var(--stamp); }
+  @media (prefers-reduced-motion: no-preference) {
+    .clock.done { animation: blink 1s steps(2, start) 6; }
+    @keyframes blink { 50% { opacity: 0.25; } }
+  }
+  .timer-controls {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .timer-note {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .timer-note.urgent { color: var(--stamp); font-weight: 700; }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border-radius: 10px;
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  button:focus-visible, input:focus-visible, .quote:focus-visible {
+    outline: 3px solid var(--stamp);
+    outline-offset: 2px;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--card);
+  }
+  .btn-ghost { border-color: var(--line); color: var(--muted); }
+
+  .q-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin: 10px 0 6px;
+  }
+  .q-row output {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--stamp);
+    margin: 0;
+  }
+  .q-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .q-verdict {
+    margin: 10px 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--go);
+    min-height: 1.4em;
+  }
+  .q-verdict.warn { color: var(--stamp); }
+  input[type="text"] {
+    width: 100%;
+    font: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  input[type="text"]::placeholder { color: var(--muted); }
+
+  .btn-stamp {
+    width: 100%;
+    background: var(--stamp);
+    border-color: var(--stamp);
+    color: var(--stamp-ink);
+    padding: 14px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+  .btn-stamp:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .stamp {
+    margin: 14px auto 2px;
+    width: fit-content;
+    padding: 8px 22px;
+    border: 3px double var(--go);
+    border-radius: 8px;
+    color: var(--go);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    transform: rotate(-6deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stamp { animation: slam 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
+    @keyframes slam {
+      from { transform: rotate(-6deg) scale(2.4); opacity: 0; }
+      to { transform: rotate(-6deg) scale(1); opacity: 1; }
+    }
+  }
+
+  .grid30 {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .cell {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .cell.shipped { background: var(--go); border-color: var(--go); }
+  .cell.today { outline: 2px solid var(--stamp); outline-offset: 1px; }
+
+  .phase-list {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .phase {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+  }
+  .phase.active {
+    border: 2px solid var(--stamp);
+    background: var(--card);
+  }
+  .phase .num {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--stamp);
+    line-height: 1.2;
+    flex: none;
+  }
+  .phase .body { flex: 1; }
+  .phase .body b { font-size: 14px; }
+  .phase .body p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .phase .prog {
+    flex: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    align-self: center;
+  }
+  .phase.active .prog { color: var(--stamp); }
+
+  .loglist {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  .loglist li {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 9px 2px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 13.5px;
+  }
+  .loglist li:first-child { border-top: 0; }
+  .loglist .d {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    flex: none;
+  }
+  .loglist .q {
+    flex: none;
+    font-weight: 800;
+    color: var(--go);
+    font-variant-numeric: tabular-nums;
+  }
+  .loglist .n {
+    flex: 1;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .empty {
+    margin: 10px 0 2px;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .appfoot {
+    text-align: center;
+    padding-top: 6px;
+  }
+  .appfoot .row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .fine {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+</style>
+
+<main class="app">
+  <header>
+    <div class="eyebrow">완벽주의자의 종말 · Daily Ship Log</div>
+    <h1>오늘도 <em>대충</em> 만들어서<br>출고합니다</h1>
+    <div class="statusline">
+      <span class="pill" id="phasePill">1단계 · 시동</span>
+      <span class="daycount">누적 <b id="totalDays">0</b>일 출고 · 연속 <b id="streak">0</b>일</span>
+    </div>
+  </header>
+
+  <div class="quote" id="quoteBox" role="button" tabindex="0" title="누르면 다음 문장">
+    완벽한 미발행보다 어설픈 발행이 낫다.
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>오늘의 미션</h2>
+      <span class="date" id="todayLabel"></span>
+    </div>
+    <p class="mission-sub">쇼핑 쇼츠 1개 — 30분 안에, 70% 완성도로, 무조건 발행.</p>
+    <ol class="steps">
+      <li>
+        <label>
+          <input type="checkbox" id="s1">
+          <span class="txt"><b>① 상품 고르기</b><small>쿠팡 골드박스·오늘의 발견에서 1개. 5분 넘으면 그냥 맨 위의 것.</small></span>
+          <span class="min">5분</span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox" id="s2">
+          <span class="txt"><b>② 대충 만들기</b><small>고정 템플릿에 상품 이미지 5~8장 + 자막. 편집 다시 열지 않기.</small></span>
+          <span class="min">20분</span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox" id="s3">
+          <span class="txt"><b>③ 그냥 발행</b><small>제목·설명·파트너스 링크 붙이고 업로드. 미리보기는 1번만.</small></span>
+          <span class="min">5분</span>
+        </label>
+      </li>
+    </ol>
+    <div class="timer">
+      <div class="clock" id="clock">30:00</div>
+      <div class="timer-controls">
+        <button class="btn-primary" id="timerBtn">30분 시작</button>
+        <button class="btn-ghost" id="timerReset">리셋</button>
+      </div>
+      <p class="timer-note" id="timerNote">시간이 끝나면, 그 상태 그대로 발행합니다.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>출고 도장</h2>
+      <span class="meta">발행했으면 자평하고 도장</span>
+    </div>
+    <label class="q-row" for="qRange">오늘의 완성도 자평 <output id="qOut">70%</output></label>
+    <input type="range" id="qRange" min="30" max="100" step="5" value="70">
+    <div class="q-scale"><span>30% 용감함</span><span>70% 목표</span><span>100% 위험</span></div>
+    <p class="q-verdict" id="qVerdict">적당히 어설픕니다. 딱 좋아요.</p>
+    <input type="text" id="noteInput" placeholder="영상 링크 또는 한 줄 메모 (선택)">
+    <button class="btn-stamp" id="shipBtn">오늘 발행 완료 — 출고 도장 찍기</button>
+    <div class="stamp" id="stamp" hidden>출고 완료</div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>최근 30일</h2>
+      <span class="meta" id="gridMeta"></span>
+    </div>
+    <div class="grid30" id="grid30" aria-label="최근 30일 출고 현황"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>탈출 로드맵</h2>
+      <span class="meta">출고 일수로 자동 진급</span>
+    </div>
+    <ol class="phase-list">
+      <li class="phase" id="ph1">
+        <span class="num">1</span>
+        <span class="body"><b>시동 — 발행 근육 만들기</b>
+          <p>하루 1개, 퀄리티 평가 금지. 목표는 잘 만들기가 아니라 끝내기.</p></span>
+        <span class="prog" id="ph1prog">0/7일</span>
+      </li>
+      <li class="phase" id="ph2">
+        <span class="num">2</span>
+        <span class="body"><b>습관 — 30분 루틴 고정</b>
+          <p>템플릿 고정, 쿠팡 파트너스 링크 부착. 조회수는 보되 편집은 늘리지 않기.</p></span>
+        <span class="prog" id="ph2prog">0/30일</span>
+      </li>
+      <li class="phase" id="ph3">
+        <span class="num">3</span>
+        <span class="body"><b>수익화 — 과정 자체를 판매</b>
+          <p>잘 터진 포맷 반복 + 30일 기록을 강의·전자책·챌린지 서비스로 전환.</p></span>
+        <span class="prog" id="ph3prog">31일차~</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>출고 일지</h2>
+      <span class="meta" id="logMeta"></span>
+    </div>
+    <ul class="loglist" id="logList"></ul>
+    <p class="empty" id="logEmpty">아직 기록이 없습니다. 오늘 첫 도장을 찍어 보세요.</p>
+  </section>
+
+  <footer class="appfoot">
+    <div class="row">
+      <button class="btn-ghost" id="exportBtn">기록 내보내기</button>
+      <button class="btn-ghost" id="resetBtn">전체 초기화</button>
+    </div>
+    <p class="fine">기록은 이 브라우저에만 저장됩니다(localStorage). 완성도 90% 초과는 반성 대상입니다.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var KEY = "perfx.v1";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function todayStr(offset) {
+    var d = new Date();
+    if (offset) d.setDate(d.getDate() + offset);
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) { /* 파손된 기록은 버리고 새로 시작 */ }
+    return { logs: [], steps: { date: todayStr(), s1: false, s2: false, s3: false } };
+  }
+  function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+  var state = load();
+
+  // 날짜가 바뀌면 오늘의 체크리스트는 리셋
+  if (state.steps.date !== todayStr()) {
+    state.steps = { date: todayStr(), s1: false, s2: false, s3: false };
+    save();
+  }
+
+  var QUOTES = [
+    "완벽한 미발행보다 어설픈 발행이 낫다.",
+    "70%에서 발행. 나머지 30%는 다음 영상에서.",
+    "오늘의 목표는 잘 만들기가 아니라 끝내기.",
+    "알고리즘은 완성도보다 개수를 먼저 본다.",
+    "부끄러움은 3일 가고, 실력은 30일 뒤에 온다.",
+    "고치고 싶으면 발행하고 나서 고쳐라.",
+    "첫 100개는 연습이다. 연습은 공개로 한다.",
+    "망한 영상 하나가 안 만든 영상 열 개보다 낫다."
+  ];
+  var quoteIdx = 0;
+  function nextQuote() {
+    quoteIdx = (quoteIdx + 1) % QUOTES.length;
+    $("quoteBox").textContent = QUOTES[quoteIdx];
+  }
+  $("quoteBox").addEventListener("click", nextQuote);
+  $("quoteBox").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); nextQuote(); }
+  });
+
+  // ---- 파생값 ----
+  function uniqueDays() {
+    var seen = {};
+    state.logs.forEach(function (l) { seen[l.d] = true; });
+    return Object.keys(seen).sort();
+  }
+  function streakCount() {
+    var days = uniqueDays();
+    if (!days.length) return 0;
+    var set = {};
+    days.forEach(function (d) { set[d] = true; });
+    // 오늘 또는 어제부터 거꾸로 연속 집계
+    var start = set[todayStr()] ? 0 : (set[todayStr(-1)] ? -1 : null);
+    if (start === null) return 0;
+    var n = 0;
+    while (set[todayStr(start - n)]) n++;
+    return n;
+  }
+  function phaseOf(total) {
+    if (total >= 31) return 3;
+    if (total >= 8) return 2;
+    return 1;
+  }
+
+  // ---- 렌더링 ----
+  var PHASE_NAMES = { 1: "1단계 · 시동", 2: "2단계 · 습관", 3: "3단계 · 수익화" };
+
+  function render() {
+    var days = uniqueDays();
+    var total = days.length;
+    var streak = streakCount();
+    var phase = phaseOf(total);
+
+    $("totalDays").textContent = total;
+    $("streak").textContent = streak;
+    $("phasePill").textContent = PHASE_NAMES[phase];
+
+    $("ph1prog").textContent = Math.min(total, 7) + "/7일";
+    $("ph2prog").textContent = Math.min(total, 30) + "/30일";
+    $("ph3prog").textContent = total >= 31 ? total + "일차" : "31일차~";
+    [1, 2, 3].forEach(function (p) {
+      $("ph" + p).classList.toggle("active", p === phase);
+    });
+
+    // 최근 30일 그리드 (왼쪽이 29일 전, 오른쪽 끝이 오늘)
+    var set = {};
+    days.forEach(function (d) { set[d] = true; });
+    var grid = $("grid30");
+    grid.innerHTML = "";
+    var shipped30 = 0;
+    for (var i = 29; i >= 0; i--) {
+      var d = todayStr(-i);
+      var cell = document.createElement("div");
+      cell.className = "cell" + (set[d] ? " shipped" : "") + (i === 0 ? " today" : "");
+      cell.title = d + (set[d] ? " 출고" : "");
+      if (set[d]) shipped30++;
+      grid.appendChild(cell);
+    }
+    $("gridMeta").textContent = "30일 중 " + shipped30 + "일 출고";
+
+    // 출고 일지 (최근 7건)
+    var list = $("logList");
+    list.innerHTML = "";
+    var recent = state.logs.slice(-7).reverse();
+    recent.forEach(function (l) {
+      var li = document.createElement("li");
+      var d = document.createElement("span"); d.className = "d"; d.textContent = l.d;
+      var q = document.createElement("span"); q.className = "q"; q.textContent = l.q + "%";
+      var n = document.createElement("span"); n.className = "n"; n.textContent = l.note || "—";
+      li.appendChild(d); li.appendChild(q); li.appendChild(n);
+      list.appendChild(li);
+    });
+    $("logEmpty").style.display = state.logs.length ? "none" : "";
+    $("logMeta").textContent = state.logs.length ? "총 " + state.logs.length + "건" : "";
+
+    // 오늘 이미 출고했으면 도장 상태 반영
+    var doneToday = !!set[todayStr()];
+    $("shipBtn").disabled = doneToday;
+    $("shipBtn").textContent = doneToday
+      ? "오늘 출고 완료 — 내일 또 만나요"
+      : "오늘 발행 완료 — 출고 도장 찍기";
+    $("stamp").hidden = !doneToday;
+  }
+
+  // ---- 체크리스트 ----
+  ["s1", "s2", "s3"].forEach(function (id) {
+    var box = $(id);
+    box.checked = !!state.steps[id];
+    box.addEventListener("change", function () {
+      state.steps[id] = box.checked;
+      save();
+    });
+  });
+
+  // ---- 완성도 슬라이더 ----
+  function verdict(q) {
+    if (q <= 50) return { t: "충분히 부끄럽고, 충분히 훌륭합니다.", warn: false };
+    if (q <= 80) return { t: "적당히 어설픕니다. 딱 좋아요.", warn: false };
+    if (q <= 90) return { t: "슬슬 완벽주의 냄새가 납니다. 여기서 멈추세요.", warn: true };
+    return { t: "너무 완벽하네요. 내일은 더 대충 만드세요.", warn: true };
+  }
+  function syncQ() {
+    var q = Number($("qRange").value);
+    $("qOut").textContent = q + "%";
+    var v = verdict(q);
+    $("qVerdict").textContent = v.t;
+    $("qVerdict").classList.toggle("warn", v.warn);
+  }
+  $("qRange").addEventListener("input", syncQ);
+
+  // ---- 출고 도장 ----
+  $("shipBtn").addEventListener("click", function () {
+    state.logs.push({
+      d: todayStr(),
+      q: Number($("qRange").value),
+      note: $("noteInput").value.trim()
+    });
+    $("noteInput").value = "";
+    save();
+    render();
+  });
+
+  // ---- 타이머 (30분 타임박스) ----
+  var TIMEBOX = 30 * 60;
+  var remain = TIMEBOX;
+  var ticking = null;
+
+  function fmt(sec) {
+    var m = String(Math.floor(sec / 60)).padStart(2, "0");
+    var s = String(sec % 60).padStart(2, "0");
+    return m + ":" + s;
+  }
+  function paintClock() {
+    $("clock").textContent = fmt(remain);
+    $("clock").classList.toggle("done", remain === 0);
+  }
+  function stopTimer() {
+    if (ticking) { clearInterval(ticking); ticking = null; }
+    $("timerBtn").textContent = remain === TIMEBOX ? "30분 시작" : "이어서";
+  }
+  $("timerBtn").addEventListener("click", function () {
+    if (ticking) { stopTimer(); $("timerBtn").textContent = "이어서"; return; }
+    if (remain === 0) remain = TIMEBOX;
+    $("timerBtn").textContent = "일시정지";
+    $("timerNote").textContent = "시간이 끝나면, 그 상태 그대로 발행합니다.";
+    $("timerNote").classList.remove("urgent");
+    ticking = setInterval(function () {
+      remain--;
+      if (remain <= 0) {
+        remain = 0;
+        stopTimer();
+        $("timerBtn").textContent = "30분 시작";
+        $("timerNote").textContent = "시간 끝. 지금 상태로 발행하세요. 그게 오늘의 정답입니다.";
+        $("timerNote").classList.add("urgent");
+      }
+      paintClock();
+    }, 1000);
+  });
+  $("timerReset").addEventListener("click", function () {
+    stopTimer();
+    remain = TIMEBOX;
+    $("timerBtn").textContent = "30분 시작";
+    $("timerNote").textContent = "시간이 끝나면, 그 상태 그대로 발행합니다.";
+    $("timerNote").classList.remove("urgent");
+    paintClock();
+  });
+
+  // ---- 내보내기 / 초기화 ----
+  $("exportBtn").addEventListener("click", function () {
+    var data = JSON.stringify(state.logs, null, 2);
+    function fallback() { window.prompt("아래 내용을 복사하세요", data); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(data).then(function () {
+        $("exportBtn").textContent = "복사됨!";
+        setTimeout(function () { $("exportBtn").textContent = "기록 내보내기"; }, 1500);
+      }, fallback);
+    } else { fallback(); }
+  });
+  $("resetBtn").addEventListener("click", function () {
+    if (window.confirm("모든 출고 기록을 지웁니다. 되돌릴 수 없어요. 계속할까요?")) {
+      localStorage.removeItem(KEY);
+      state = load();
+      ["s1", "s2", "s3"].forEach(function (id) { $(id).checked = false; });
+      render();
+    }
+  });
+
+  // ---- 초기 표시 ----
+  var t = new Date();
+  $("todayLabel").textContent =
+    t.getFullYear() + "." + String(t.getMonth() + 1).padStart(2, "0") + "." +
+    String(t.getDate()).padStart(2, "0") + " (" + "일월화수목금토"[t.getDay()] + ")";
+  syncQ();
+  paintClock();
+  render();
+})();
+</script>
+</body>
+</html>
